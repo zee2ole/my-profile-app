@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dff3ff">
+<meta name="description" content="My Profile - ruang profil pribadiku">
+<title>My Profile 🦋</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #dff3ff;
+  color: #34536b;
+}
+
+.app {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 5px 25px #b5d9ed;
+}
+
+header { text-align: center; }
+
+header h1 {
+  color: #3986b9;
+  font-size: 30px;
+}
+
+.butterfly { font-size: 48px; }
+
+.section {
+  background: #edf8ff;
+  padding: 18px;
+  border-radius: 17px;
+  margin-top: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #acd5ec;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+button {
+  padding: 12px 15px;
+  margin: 5px 3px;
+  border: none;
+  border-radius: 10px;
+  background: #3986b9;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary { background: #8b79bd; }
+.danger { background: #d65d78; }
+
+#hasil {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  margin-top: 22px;
+  color: #7194aa;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="butterfly">🦋</div>
+  <h1>My Profile</h1>
+  <p>Welcome to my little world!</p>
+</header>
+
+<div class="section">
+  <h3>Kenalan Yuk! 💙</h3>
+  <input id="nama" placeholder="Nama lengkap">
+  <input id="umur" type="number" placeholder="Umur">
+  <input id="hobi" placeholder="Hobi">
+  <input id="cita" placeholder="Cita-cita">
+
+  <button onclick="simpan()">Simpan Profil</button>
+  <button class="danger" onclick="hapus()">Hapus Profil</button>
+</div>
+
+<div class="section">
+  <h3>Profil Saya ✨</h3>
+  <div id="hasil">Belum ada biodata.</div>
+</div>
+
+<div class="section">
+  <h3>Pengaturan 🎨</h3>
+  <button onclick="gantiTema()">Ganti Tema</button>
+  <button class="secondary" onclick="pesan()">Pesan Rahasia 💌</button>
+</div>
+
+<footer>
+  My Profile App 🦋
+  <br>Dibuat dengan kreativitas
+</footer>
+
+</div>
+
+<script>
+let tema = localStorage.getItem("tema") || "blue";
+
+function terapkanTema() {
+  document.body.style.background =
+    tema === "pink" ? "#ffe6f0" :
+    tema === "purple" ? "#e9ddff" : "#dff3ff";
+}
+
+function gantiTema() {
+  tema = tema === "blue" ? "pink" :
+         tema === "pink" ? "purple" : "blue";
+
+  localStorage.setItem("tema", tema);
+  terapkanTema();
+}
+
+function simpan() {
+  const data = {
+    nama: document.getElementById("nama").value.trim(),
+    umur: document.getElementById("umur").value,
+    hobi: document.getElementById("hobi").value.trim(),
+    cita: document.getElementById("cita").value.trim()
+  };
+
+  if (!data.nama || !data.umur || !data.hobi || !data.cita) {
+    alert("Lengkapi semua biodata dulu ya!");
+    return;
+  }
+
+  localStorage.setItem("profilSaya", JSON.stringify(data));
+  tampilkan();
+  alert("Profil berhasil disimpan! 💙");
+}
+
+function tampilkan() {
+  const tersimpan = localStorage.getItem("profilSaya");
+  if (!tersimpan) return;
+
+  const data = JSON.parse(tersimpan);
+
+  document.getElementById("nama").value = data.nama;
+  document.getElementById("umur").value = data.umur;
+  document.getElementById("hobi").value = data.hobi;
+  document.getElementById("cita").value = data.cita;
+
+  const hasil = document.getElementById("hasil");
+  hasil.textContent =
+    "Halo, " + data.nama + "! 🦋\n" +
+    "Umur: " + data.umur + " tahun\n" +
+    "Hobi: " + data.hobi + "\n" +
+    "Cita-cita: " + data.cita;
+
+  hasil.style.whiteSpace = "pre-line";
+}
+
+function hapus() {
+  if (!confirm("Yakin ingin menghapus biodata?")) return;
+
+  localStorage.removeItem("profilSaya");
+
+  ["nama", "umur", "hobi", "cita"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("hasil").textContent =
+    "Belum ada biodata.";
+}
+
+function pesan() {
+  alert("Terus belajar dan jangan menyerah! Kamu hebat! 🦋");
+}
+
+window.onload = function() {
+  terapkanTema();
+  tampilkan();
+};
+</script>
+
+</body>
+</html>
